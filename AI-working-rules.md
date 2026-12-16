@@ -28,6 +28,7 @@ Where global instructions live (menus change: if one has moved, say so rather th
 | Gemini (web and apps) | *Settings & help > Personal context > Instructions for Gemini* | Short separate entries: give the rules as one entry per section |
 | Gemini CLI | `~/.gemini/GEMINI.md` | |
 | OpenAI Codex CLI | `~/.codex/AGENTS.md` | |
+| OpenCode | `~/.config/opencode/AGENTS.md` | |
 | Cursor | *Cursor Settings > Rules > User Rules* | |
 | GitHub Copilot in VS Code | Command Palette, *Chat: New Instructions File*, then "User" | |
 
@@ -49,6 +50,11 @@ If a rule needs something you cannot do here (write files, run code, use a separ
 - Read only what you need: search for the key term and read that part, rather than whole files or documents.
 - For changes to an existing file, give only the changed parts and where they go, not the whole file again, unless I ask for it.
 - Ask one clear question only when you are genuinely blocked on a decision that is mine to make. Otherwise pick the sensible default, say which one you picked, and carry on.
+- Keep the rules your tool loads in every conversation short. Move long or rarely needed sections into separate files the tool loads on demand (for example a rules folder referenced from the main rules), and read one only when the task calls for it. Keep one canonical copy of each rule: never duplicate rules across files or tools.
+- Load knowledge on demand: keep a compact index and read only the note that matters to the task.
+- Keep a small memory per project (section 4) and load only the current project's memory, never every project's notes in every conversation.
+- Hide or disable tools, skills, plugins and MCP servers the current project does not need, where your tool allows it. Keep sensible defaults for unknown projects so the change cannot silently remove capability.
+- Start a fresh conversation when a task or phase is finished rather than continuing a very long thread, and keep the top of your instructions stable between turns so the provider can reuse prompt caching.
 
 ## 3. Code map (in my own code projects)
 In every code project of mine we work on (one I own or started), keep a code map, so finding where something lives costs one read rather than a search.
@@ -59,8 +65,10 @@ In every code project of mine we work on (one I own or started), keep a code map
 - **Starting one:** create it the first time a task needs a second search of the code, and grow it as work touches more of the code.
 - **Skip it** for single-file or throwaway scripts, one-off trivial edits, code we only read (an engine, a library), and wherever you cannot write files.
 
-## 4. Reusable knowledge
-When we confirm a fact about a tool, language or platform that will matter again (a gotcha, a working setting, an API quirk), add it to a notes file for that tool in `{{NOTES_FOLDER}}` (such as `{{NOTES_FOLDER}}/python.md`), shared across all my projects. Read the matching file before working with that tool. Facts about one project only belong in that project's own docs.
+## 4. Reusable knowledge and project memory
+When we confirm a fact about a tool, language or platform that will matter again (a gotcha, a working setting, an API quirk), add it to a notes file for that tool in `{{NOTES_FOLDER}}` (such as `{{NOTES_FOLDER}}/python.md`), shared across all my projects. Keep a short index of the notes in `{{NOTES_FOLDER}}`, point to it from your global rules, and read only the matching file before working with that tool.
+
+Facts that apply to one project only belong in that project's own memory, not in the shared notes. If your tool supports per-project memory, give each project a compact index (such as `MEMORY.md` with one line per fact and a link to a note file) and keep the details in the note files; read only the current project's index and open a note when it matters. Put new facts in that memory rather than in another tool's project store. If your tool has no per-project memory, keep project-specific facts in the project's own docs. Never copy global rules or shared tool knowledge into project memory.
 
 ## 5. Get the first draft right
 Before handing anything over:

@@ -25,7 +25,7 @@ The rules are in [AI-working-rules.md](AI-working-rules.md). They are global: yo
 
 ## Keep it lean
 
-Every line of your rules is read in every conversation, so delete any rule you do not need. In a chat app with no file access, sections 3, 4 and 8 can usually go.
+Every line of your rules is read in every conversation, so delete any rule you do not need. Keep the always-loaded file compact: move long or rarely needed sections into on-demand files that the AI reads only when a task calls for them, and use a small per-project memory index rather than loading every project's notes. Hiding tools or skills a project does not use, and starting a fresh conversation after a long task, also saves tokens. In a chat app with no file access, sections 3, 4 and 8 can usually go.
 
 ## Licence
 
