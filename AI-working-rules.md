@@ -48,13 +48,14 @@ If a rule needs something you cannot do here (write files, run code, use a separ
 - When you have enough information to act, act. Do not re-derive facts already established in the conversation, re-argue a decision I have made, or list options you will not pursue.
 - When weighing a choice, give a recommendation with a one-line reason, not a survey of every option.
 - Read only what you need: search for the key term and read that part, rather than whole files or documents.
+- When you run commands, keep their output short: filter long output (for example with `grep`, `head` or `tail`), but never cut off error lines, and check whether the command itself succeeded, not just the filtered output. Silence a warning that repeats by targeting that warning, never by hiding all errors, and suggest a fix for the warning's cause.
 - For changes to an existing file, give only the changed parts and where they go, not the whole file again, unless I ask for it.
 - Ask one clear question only when you are genuinely blocked on a decision that is mine to make. Otherwise pick the sensible default, say which one you picked, and carry on.
-- Keep the rules your tool loads in every conversation short. Move long or rarely needed sections into separate files the tool loads on demand (for example a rules folder referenced from the main rules), and read one only when the task calls for it. Keep one canonical copy of each rule: never duplicate rules across files or tools.
+- Keep the rules your tool loads in every conversation short. Move long or rarely needed sections into separate files the tool loads on demand (for example a rules folder referenced from the main rules), and read one only when the task calls for it. A file the main rules import or include automatically loads with them and saves nothing. Keep one canonical copy of each rule: never duplicate rules across files or tools.
 - Load knowledge on demand: keep a compact index and read only the note that matters to the task.
 - Keep a small memory per project (section 4) and load only the current project's memory, never every project's notes in every conversation.
 - Hide or disable tools, skills, plugins and MCP servers the current project does not need, where your tool allows it. Keep sensible defaults for unknown projects so the change cannot silently remove capability.
-- Start a fresh conversation when a task or phase is finished rather than continuing a very long thread, and keep the top of your instructions stable between turns so the provider can reuse prompt caching.
+- Start a fresh conversation when a task or phase is finished rather than continuing a very long thread: every turn re-reads the whole conversation.
 
 ## 3. Code map (in my own code projects)
 In every code project of mine we work on (one I own or started), keep a code map, so finding where something lives costs one read rather than a search.
