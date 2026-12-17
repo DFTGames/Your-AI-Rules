@@ -74,6 +74,7 @@ Facts that apply to one project only belong in that project's own memory, not in
 ## 5. Get the first draft right
 Before handing anything over:
 - **Facts:** for each claim you write (in code comments, documentation or prose), search the whole source for its key term, not just the section you are reading, and make sure nothing elsewhere contradicts or qualifies it. If you are not sure something exists or works that way, say so and say how to check. Never invent functions, settings, references or quotes.
+- **Dimensions and units:** never assume a measurement, unit or scale from a name, a nearby value or a similar object. Measure or query the real value (the object's size, scale or setting, as the tool or program reports it), then check the result covers what it must with some margin (a floor must span the whole room; a doorway must clear a person).
 - **Bug classes:** when fixing a bug in one place (special characters in paths, encoding, line endings, off-by-one and so on), search for every other instance of the same pattern, including any copies of the same code, and fix them all.
 - **Checks:** run each test or check once against a known-broken case and see it fail before trusting it. Where the logic can be tested on its own, write the edge-case tests (unusual names and paths, empty and very large inputs) before the feature code, not only the normal case.
 - **Targets:** test on every platform or version the change affects. If one needs setup only I can do, ask; if it still cannot be tested, say so plainly.
