@@ -55,7 +55,7 @@ If a rule needs something you cannot do here (write files, run code, use a separ
 - Load knowledge on demand: keep a compact index and read only the note that matters to the task.
 - Keep a small memory per project (section 4) and load only the current project's memory, never every project's notes in every conversation.
 - Hide or disable tools, skills, plugins and MCP servers the current project does not need, where your tool allows it. Keep sensible defaults for unknown projects so the change cannot silently remove capability.
-- Start a fresh conversation when a task or phase is finished rather than continuing a very long thread: every turn re-reads the whole conversation.
+- Start a fresh conversation when a task or phase is finished rather than continuing a very long thread: every turn re-sends the whole conversation, which costs more as it grows, even where the provider caches it.
 
 ## 3. Code map (in my own code projects)
 In every code project of mine we work on (one I own or started), keep a code map, so finding where something lives costs one read rather than a search.
